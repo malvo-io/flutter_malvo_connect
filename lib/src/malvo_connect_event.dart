@@ -7,8 +7,8 @@
 ///   { "type": "malvo:close" }
 ///   { "type": "malvo:oauth-return", "itemId": "...", "status": "SUCCESS" }
 ///
-/// Callbacks still receive the decoded `Map` (`dynamic`) for parity with
-/// `flutter_pluggy_connect`; these models are convenience wrappers on top.
+/// Callbacks still receive the decoded `Map` (`dynamic`); these models are
+/// convenience wrappers on top.
 library;
 
 /// Wire message types emitted by the hosted widget.

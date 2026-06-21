@@ -1,9 +1,8 @@
 # flutter_malvo_connect
 
 Malvo Connect SDK for Flutter — link a user's bank accounts (Open Finance
-Brasil) through the **hosted Malvo Connect widget**. A 1:1 equivalent of
-[`flutter_pluggy_connect`](https://pub.dev/packages/flutter_pluggy_connect),
-talking to your own Malvo API.
+Brasil) through the **hosted Malvo Connect widget**, talking to your own Malvo
+API.
 
 It wraps the hosted widget (`{baseUrl}/connect?token=...`) in a
 `webview_flutter` view and bridges its `postMessage` events to Dart callbacks.
@@ -73,7 +72,7 @@ class ConnectPage extends StatelessWidget {
 | `updateItem` | `String?` | Item id for an update flow (token must be minted with that `itemId`). |
 | `connectorTypes` / `connectorIds` / `countries` / `language` / `selectedConnectorId` | — | Filtering / UX hints. |
 | `oauthRedirectScheme` | `String?` | Custom scheme (e.g. `malvo`) for external-browser OAuth deep-link return. |
-| `onSuccess` / `onError` / `onOpen` / `onClose` / `onEvent` | callbacks | Mirror `flutter_pluggy_connect`. |
+| `onSuccess` / `onError` / `onOpen` / `onClose` / `onEvent` | callbacks | Widget lifecycle callbacks. |
 
 ## Open Finance / OAuth
 

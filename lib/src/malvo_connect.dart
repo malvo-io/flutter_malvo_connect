@@ -14,13 +14,12 @@ import 'malvo_connect_options.dart';
 /// `window.MalvoConnect.postMessage`).
 const String _kChannelName = 'MalvoConnect';
 
-/// Drop-in Malvo Connect widget for Flutter — the 1:1 equivalent of
-/// `flutter_pluggy_connect`'s `PluggyConnect`.
+/// Malvo Connect widget for Flutter.
 ///
 /// Renders the hosted Connect Widget (`{baseUrl}/connect?token=...`) inside a
 /// [WebViewWidget] and bridges its `postMessage` events to Dart callbacks.
 /// Place it wherever you like (full screen, modal, bottom sheet) — it is just
-/// a widget, exactly like the Pluggy package.
+/// a widget.
 ///
 /// ```dart
 /// MalvoConnect(
