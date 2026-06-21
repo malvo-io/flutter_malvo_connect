@@ -1,0 +1,22 @@
+# Flutter/Dart
+# pubspec.lock is not committed for published library packages
+pubspec.lock
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+.pub-cache/
+.pub/
+*.iml
+.idea/
+.DS_Store
+
+# Example app build artifacts
+example/.dart_tool/
+example/.flutter-plugins
+example/.flutter-plugins-dependencies
+example/build/
+example/android/
+example/ios/
+example/.idea/
