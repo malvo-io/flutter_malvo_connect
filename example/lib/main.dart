@@ -28,7 +28,7 @@ class _HomePageState extends State<HomePage> {
 
   // Use http://10.0.2.2:5173 on the Android emulator to reach a local
   // frontend, or your malvo-web origin in production.
-  final _baseUrlCtrl = TextEditingController(text: 'https://app.malvo.io');
+  final _baseUrlCtrl = TextEditingController(text: 'https://malvo.io');
 
   final List<String> _log = [];
 

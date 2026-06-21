@@ -34,7 +34,7 @@ class MalvoConnect extends StatefulWidget {
   const MalvoConnect({
     super.key,
     required this.connectToken,
-    this.baseUrl = 'https://app.malvo.io',
+    this.baseUrl = 'https://malvo.io',
     this.includeSandbox = false,
     this.updateItem,
     this.connectorTypes,
