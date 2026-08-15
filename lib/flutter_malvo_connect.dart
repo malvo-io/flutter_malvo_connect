@@ -9,3 +9,4 @@ export 'src/malvo_connect.dart' show MalvoConnect;
 export 'src/malvo_connect_event.dart'
     show MalvoItem, MalvoError, MalvoMessageType;
 export 'src/malvo_connect_options.dart' show buildConnectUri, buildFinishUri;
+export 'src/malvo_payment.dart' show openPaymentAuthorization;

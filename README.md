@@ -74,6 +74,26 @@ class ConnectPage extends StatelessWidget {
 | `oauthRedirectScheme` | `String?` | Custom scheme (e.g. `malvo`) for external-browser OAuth deep-link return. |
 | `onSuccess` / `onError` / `onOpen` / `onClose` / `onEvent` | callbacks | Widget lifecycle callbacks. |
 
+## Payments (Pix)
+
+The Connect widget authorizes **data** consent. **Payment initiation** (Pix /
+ITP) with redirection sends the payer to their own bank, which blocks embedding —
+so it opens the system browser, not the WebView.
+
+Create the initiation on your backend (`createPaymentInitiation` in
+`@malvo/server`), then open the returned `authorizationUrl`:
+
+```dart
+import 'package:flutter_malvo_connect/flutter_malvo_connect.dart';
+
+// authorizationUrl comes from your backend's createPaymentInitiation(...)
+await openPaymentAuthorization(authorizationUrl);
+```
+
+After the payer authorizes and returns to your `redirectUrl` (deep link),
+execute and reconcile the Pix from your backend. See the
+[Pix payments guide](https://docs.malvo.io/guides/pix-payments).
+
 ## Open Finance / OAuth
 
 By default the bank consent runs **inside the WebView**: the hosted widget
