@@ -10,3 +10,9 @@ export 'src/malvo_connect_event.dart'
     show MalvoItem, MalvoError, MalvoMessageType;
 export 'src/malvo_connect_options.dart' show buildConnectUri, buildFinishUri;
 export 'src/malvo_payment.dart' show openPaymentAuthorization;
+export 'src/malvo_fido.dart'
+    show
+        MalvoFidoAuthenticator,
+        FidoOptions,
+        FidoCredential,
+        FidoAssertion;

@@ -3,7 +3,7 @@ description: >-
   Malvo Connect SDK for Flutter — a drop-in WebView widget that lets your users
   link their bank accounts (Open Finance Brasil) through the hosted Malvo
   Connect widget.
-version: 0.2.0
+version: 0.3.0
 homepage: https://github.com/malvo-io/flutter_malvo_connect
 repository: https://github.com/malvo-io/flutter_malvo_connect
 
