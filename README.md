@@ -74,6 +74,47 @@ class ConnectPage extends StatelessWidget {
 | `oauthRedirectScheme` | `String?` | Custom scheme (e.g. `malvo`) for external-browser OAuth deep-link return. |
 | `onSuccess` / `onError` / `onOpen` / `onClose` / `onEvent` | callbacks | Widget lifecycle callbacks. |
 
+## Payments (Pix)
+
+The Connect widget authorizes **data** consent. **Payment initiation** (Pix /
+ITP) with redirection sends the payer to their own bank, which blocks embedding —
+so it opens the system browser, not the WebView.
+
+Create the initiation on your backend (`createPaymentInitiation` in
+`@malvo/server`), then open the returned `authorizationUrl`:
+
+```dart
+import 'package:flutter_malvo_connect/flutter_malvo_connect.dart';
+
+// authorizationUrl comes from your backend's createPaymentInitiation(...)
+await openPaymentAuthorization(authorizationUrl);
+```
+
+After the payer authorizes and returns to your `redirectUrl` (deep link),
+execute and reconcile the Pix from your backend. See the
+[Pix payments guide](https://docs.malvo.io/guides/pix-payments).
+
+### No-redirection (FIDO)
+
+For the JSR journey the payer authorizes with biometrics on-device. This SDK
+exposes the extension point `MalvoFidoAuthenticator` — implement it with your
+passkey plugin (e.g. `passkeys`); the SDK does not bundle one, so you own the
+authenticator and the associated-domains configuration for the Malvo/Celcoin
+relying party.
+
+```dart
+class MyAuthenticator implements MalvoFidoAuthenticator {
+  @override
+  Future<FidoCredential> createCredential(FidoOptions options) => /* your passkey plugin */;
+  @override
+  Future<FidoAssertion> getAssertion(FidoOptions options) => /* your passkey plugin */;
+}
+```
+
+The backend steps (`createEnrollment`, `fidoRegistration`, `authoriseFido`,
+`executePixV4`, …) run on your server via `@malvo/server`; the authenticator is
+called between them to run the two WebAuthn ceremonies.
+
 ## Open Finance / OAuth
 
 By default the bank consent runs **inside the WebView**: the hosted widget
